@@ -2,3 +2,4 @@
 .agents/
 .claude/
 __pycache__/
+*:Zone.Identifier
