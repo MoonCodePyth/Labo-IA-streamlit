@@ -123,7 +123,7 @@ with tabs[0]:
     ms = full[full["Model"].isin(D.MILESTONES)].drop_duplicates("Model")
     ms = ms[(ms["year"] >= years[0]) & (ms["year"] <= years[1])]
     if not ms.empty:
-        ms = ms.assign(level=[(i % 4) + 1 for i in range(len(ms))])
+        ms = ms.assign(level=[(i % 6) + 1 for i in range(len(ms))])
         fig = go.Figure()
         fig.add_hline(y=0, line_color="#39FF14", line_width=2)
         for _, r in ms.iterrows():
@@ -134,9 +134,17 @@ with tabs[0]:
             textposition="top center", marker=dict(size=13, color=NEON[2], line=dict(color="white", width=1)),
             customdata=ms[["org_main", "domain_main", "year"]],
             hovertemplate="<b>%{text}</b><br>%{customdata[0]}<br>%{customdata[1]} · %{customdata[2]}<extra></extra>"))
-        fig.update_yaxes(visible=False, range=[-0.5, 5.2])
-        fig.update_layout(height=430, showlegend=False)
+        fig.update_yaxes(visible=False, range=[-0.5, 7.2])
+        fig.update_layout(height=520, showlegend=False)
         show(fig)
+
+    st.subheader("🆕 Tout chaud sorti du labo")
+    last = df.sort_values("date", ascending=False).head(12)
+    cols_l = st.columns(4)
+    for i, (_, r) in enumerate(last.iterrows()):
+        cols_l[i % 4].markdown(
+            f'<div class="card"><b>{r["Model"]}</b><br>{r["org_main"]}<br>'
+            f'<small>📅 {r["date"].date()} · {r["domain_main"]}</small></div>', unsafe_allow_html=True)
 
     st.subheader("🕰️ Les grandes ères")
     era_counts = df.groupby("era", sort=False).agg(modèles=("Model", "size"),
@@ -194,6 +202,13 @@ with tabs[1]:
                                                  name=f"{name} : ×2 tous les {dbl:.1f} mois"))
                         notes.append((name, dbl, 10 ** slope, n))
         show(fig)
+        known = df.groupby("year")[m].apply(lambda x: x.notna().mean() * 100)
+        recent = known[known.index >= max(years[1] - 1, years[0])]
+        if not recent.empty and recent.min() < 60:
+            st.warning("🕵️ Secret industriel : " + " · ".join(
+                f"en {y}, seuls {v:.0f} % des modèles ont une valeur connue" for y, v in recent.items())
+                + ". Les grands labos ne publient presque plus ces chiffres, d'où un nuage plus clairsemé "
+                  "sur les années récentes (les modèles sont bien là : voir l'onglet 🔎 Explorateur).")
         if notes:
             cols = st.columns(len(notes))
             for col, (name, dbl, per_year, n) in zip(cols, notes):

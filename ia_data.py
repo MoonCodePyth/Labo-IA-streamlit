@@ -55,6 +55,8 @@ MILESTONES = [
     "AlphaGo Lee", "Transformer", "BERT-Large", "GPT-2 (1.5B)", "GPT-3 175B (davinci)",
     "AlphaFold 2", "DALL-E", "GPT-4 (Mar 2023)", "GPT-4o", "Llama 2-70B", "Gemini 1.0 Ultra",
     "DeepSeek-R1", "GPT-5", "Grok 4",
+    "Claude Mythos Preview", "DeepSeek-V4-Pro", "Claude Mythos 5", "Kimi K3",
+    "GPT-6 Astra", "Mistral Large 4", "Claude Fable 5.2", "Gemini 4 Carbon",
 ]
 
 ERAS = [
