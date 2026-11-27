@@ -464,5 +464,5 @@ with tabs[7]:
                 st.rerun()
 
 st.divider()
-st.caption("🧪 Fabriqué dans un laboratoire secret · Données : Epoch AI, « Data on AI Models », "
+st.caption("🧪 Fabriqué dans un laboratoire secret de Mathis · Données : Epoch AI, « Data on AI Models », "
            "CC BY 4.0 · https://epoch.ai/data/ai-models")
